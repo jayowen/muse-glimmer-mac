@@ -68,6 +68,37 @@ Every live search, page visit, form and redirect requires a separate click. Chec
 
 The built-in browser reads text and links, with simple same-site GET and POST forms. It does not connect to signed-in browser tabs, run page scripts, load remote media or keep cookies. Sites that require JavaScript, sign-in, uploads, passwords or complex controls may not work. Avoid sensitive transactions. Pages must be under 2 MB. The reader keeps up to 100,000 characters of text. Bing’s public results feed can change or be unavailable.
 
+## Optional Chrome extension for signed-in tabs
+
+Use **Muse Glimmer for Mac** in Chrome to ask about a tab where you are already signed in. The Mac app and the built-in Web reader also work without the extension.
+
+### Set up once
+
+1. Build the Mac app above. Quit it after saving anything you need from your chats. In the repository folder, run `bash Tools/install-chrome.sh`. Reopen **Muse Glimmer.app** and wait for **Ready**.
+2. In desktop Google Chrome 126 or newer, open `chrome://extensions`. Enable **Developer mode**, click **Load unpacked**, and select the **ChromeExtension** folder inside this repository. Keep that folder in place. See [Chrome’s local installation guide](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked).
+3. Open an HTTPS page. From the Extensions menu choose **Muse Glimmer for Mac**. Pin it for quicker access.
+
+The installer registers a [native messaging helper](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) for this extension ID in your macOS account. The helper uses a local message port. There is no new network listener. The extension uses [temporary access to the active tab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab), scripting and native messaging. It requests no cookie, history or all-sites permissions. Chrome’s Developer mode stays on for local extension development. Only load code you trust.
+
+### Use it
+
+- Optionally select text, then choose **Read this tab**. Expand the text preview before asking. Without a selection, the extension reads up to 55,000 characters of rendered text from the main page. This can include private information. The text, page title, site and question go to the local model when you click **Ask on my Mac**. Each question opens a fresh chat. Closing the popup discards its draft. You can still read or stop a running answer in the app.
+- To draft a reply, ask for one and edit it in the popup. Choose a **Fill** field, click **Use reply as draft**, and review the exact text. Nothing is typed into the site while drafting. **Fill once** changes the field. A site may save or transmit that edit immediately.
+- Choose **Open** to review a link. For supported forms, choose **Submit**, then **Review action**. Check the site, destination, method and fields before clicking **Submit once**. Each approval is single-use and expires after 60 seconds. A changed document, destination or form value requires a new review. Re-read the tab after an action.
+- **Offline only** in the app blocks the extension’s live actions. You can still ask about an already open page. This setting does not stop Chrome or sites themselves from connecting to the internet.
+
+The popup offers up to 180 controls. It skips complex submissions, hidden fields, password forms and cross-site submissions. Rich text editors, embedded frames and some web apps require manual interaction. Sites can run their own scripts when a field changes or a form is submitted. Muse cannot guarantee what those scripts do or intercept actions you take yourself. Avoid sensitive transactions. Test safely by reviewing a draft and clicking **Cancel**.
+
+### Update or remove
+
+After updating the code, rebuild the app, rerun the installer, restart Muse and click the extension’s reload icon in Chrome. To disconnect, remove **Muse Glimmer for Mac** in `chrome://extensions`. To remove the local helper too, quit Muse and remove only the following files from `~/Library/Application Support/` in Finder.
+
+- `Google/Chrome/NativeMessagingHosts/com.jayowen.muse_glimmer.json`
+- `com.jayowen.MuseGlimmerMac/MuseChromeHost`
+- `com.jayowen.MuseGlimmerMac/BridgeID`
+
+Keep `Pages.json` if you want to keep saved pages.
+
 ## Results and limits
 
 The tested build answered a math question and its follow-up, described a landscape, and answered a question about the sky. Stopping a reply and sending another also worked.
@@ -81,3 +112,8 @@ The tested build answered a math question and its follow-up, described a landsca
 With the two source folders side by side and the model files in the default folder, run `bash Tools/test.sh`. It runs its own server and checks the private listener, text, image follow-ups, cancellation, and shutdown. It uses the sample JPEG in the llama.cpp checkout. It ignores paths saved in the app.
 
 The suite also tests browser commands with the local model, saved text after reopening, offline blocking, stale approvals, form encoding and redirects. It uses simulated sites and makes no live submissions. For a live check, search for “Swift programming language”, review the address, open Swift.org, save the text, turn on **Offline only**, and ask about the saved copy.
+
+
+### Optional Chrome checks
+
+With the app ready and the helper installed, `python3 Tests/ChromeHost.py` checks the local connection and adds one sample chat. If Playwright and Chromium are already available, `node Tests/ChromeControls.cjs` runs the popup and page logic with simulated Chrome APIs and a synthetic site. You can set `CHROMIUM_PATH` to a Chromium executable. The test intercepts submissions locally. For a live read-only check, open this repository in Chrome, ask which model it runs, then review and cancel a field edit.

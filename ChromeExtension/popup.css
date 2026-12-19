@@ -1,0 +1,29 @@
+:root {color-scheme: light dark; --ink: light-dark(#242338,#f2f1fa); --muted: light-dark(#615e76,#bcbaca); --rule: light-dark(#dfdeeb,#474655); --paper: light-dark(#fafaff,#1d1c25)}
+* {box-sizing:border-box}
+body {margin:0; width:390px; background:var(--paper); color:var(--ink); font:14px/1.45 -apple-system,BlinkMacSystemFont,sans-serif}
+header,.bar {display:flex; align-items:center; gap:10px; justify-content:space-between}
+header {border-bottom:1px solid var(--rule); padding:14px 18px; font-size:16px}
+header span {margin-left:auto; color:var(--muted); font-size:12px}
+section {padding:16px 18px 4px}
+h1 {font-size:19px; margin:0 0 10px}
+p {color:var(--muted); margin:6px 0 12px}
+button,select,textarea {font:inherit; color:inherit; background:light-dark(white,#302e3b); border-radius:9px; padding:8px 10px; border:1px solid var(--rule); width:100%}
+button {cursor:pointer; font-weight:550}
+button:hover {border-color:#8274fb}
+button:disabled {opacity:.5; cursor:default}
+.primary {background:#594dce; color:white; border-color:transparent}
+textarea {display:block; margin:0 0 8px; resize:vertical}
+label {display:block; font-weight:600; font-size:13px; margin:12px 0 6px}
+.bar button {width:auto; flex-shrink:0}
+#site {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#refresh {font-size:12px; padding:4px 9px}
+details {margin-top:6px; color:var(--muted)}
+summary {cursor:pointer}
+pre {white-space:pre-wrap; overflow-wrap:anywhere; max-height:245px; overflow:auto; font:13px/1.5 ui-monospace,monospace; background:light-dark(#eeedf9,#292835); padding:12px; border-radius:10px}
+#extract {max-height:115px}
+#actions {margin-top:15px; border-top:1px solid var(--rule)}
+#review {margin-top:10px}
+#status,footer {font-size:12px; margin:10px 18px; overflow-wrap:anywhere}
+#status {color:var(--ink); font-weight:550}
+#status:empty {display:none}
+footer {color:var(--muted); padding-bottom:4px}

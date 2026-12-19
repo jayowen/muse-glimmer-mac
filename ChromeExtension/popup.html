@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Muse Glimmer</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header><img src="icon32.png" width="32" height="32" alt=""><strong>Muse Glimmer</strong><span>On this Mac</span></header>
+  <main id="home">
+    <section id="start">
+      <h1>Ask about this tab</h1>
+      <p>Read selected text or the visible page. Muse can see private details in that text. Nothing is shared with a cloud model.</p>
+      <button id="read" class="primary">Read this tab</button>
+    </section>
+    <section id="workspace" hidden>
+      <div class="bar"><b id="site"></b><button id="refresh">Read again</button></div>
+      <details><summary id="scope"></summary><pre id="extract"></pre></details>
+      <label for="question">Ask Muse or request a draft</label>
+      <textarea id="question" rows="2" maxlength="1000" placeholder="Summarize this page in three bullets"></textarea>
+      <button id="ask" class="primary">Ask on my Mac</button>
+      <div id="answerBox" hidden><label for="answer">Reply · editable draft</label>
+        <textarea rows="5" id="answer" maxlength="12000"></textarea>
+      </div>
+      <div id="actions" hidden>
+        <label for="control">One action on this tab</label>
+        <select id="control"></select>
+        <div id="draftBox" hidden>
+          <label for="draft">New field value</label>
+          <textarea id="draft" maxlength="12000" rows="3" placeholder="Type a value or use the draft above"></textarea>
+          <button id="useDraft" hidden>Use reply as draft</button>
+        </div>
+        <button id="review">Review action…</button>
+      </div>
+    </section>
+  </main>
+  <section id="approval" hidden>
+    <h1 id="heading"></h1>
+    <pre id="summary"></pre>
+    <p id="warning"></p>
+    <div class="bar"><button id="cancel">Cancel</button><button id="approve" class="primary" disabled>Allow once</button></div>
+  </section>
+  <p role="status" id="status"></p>
+  <footer>Live actions always require your approval.</footer>
+</body>
+</html>

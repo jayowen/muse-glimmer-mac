@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Muse Glimmer for Mac",
+  "version": "1.0.0",
+  "minimum_chrome_version": "126",
+  "description": "Ask your local Muse Glimmer about one tab. Review individual links, edits and basic forms before taking action.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxz3qUxLx7juergASKcKQCU8ahOt0sRfIEKqPYNVF1ft3n3FOGqrAdfdtd7NND8sBdqJzxFJuVpv/cH9iCMLt2pUEUUPRDwCmUugePLrmC0tRt3gs+MkccMu9ZXSDOjB5uWEyRcLVk9Ir7i4eOv91g9Z43InWCjuQ+/NzDk2cBZuHjt0yvhXhnpvQo9MCwq6BoLyZxTvtg/wx7bUKHFhMgSBk8DbsuKdyAne42Vkug6ptD4ZD4TTBPPsQdhLkvPO3DA0w6ECZtvpSSZUzGZGL89qGro2CDvwxN2OwfSrwoMU1wFcYuldHP37P/Hwi+ALERIUo6nKe9kTvhJt0epDCrQIDAQAB",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Muse Glimmer for Mac",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "incognito": "not_allowed",
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

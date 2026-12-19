@@ -12,6 +12,7 @@ struct GlimmerApp: App {
                 .frame(minWidth: 770, minHeight: 550)
                 .onAppear {
                     delegate.chat = chat
+                    delegate.chrome.start(chat)
                     if chat.server.state == .stopped { chat.server.start() }
                 }
         }
@@ -44,6 +45,7 @@ struct GlimmerApp: App {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     weak var chat: Chat?
+    let chrome = ChromeConnection()
     func applicationWillFinishLaunching(_ notification: Notification) {
         // A child can close its input before we send the shutdown command.
         signal(SIGPIPE, SIG_IGN)
@@ -53,6 +55,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        chrome.stop()
         guard let chat, chat.server.processID != nil else { return .terminateNow }
         chat.stop()
         chat.server.stop { sender.reply(toApplicationShouldTerminate: true) }

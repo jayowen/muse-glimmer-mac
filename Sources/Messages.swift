@@ -171,8 +171,7 @@ private struct ExchangeRow: View {
                             .foregroundStyle(.secondary).font(.caption)
                     }
                     if !turn.answer.isEmpty {
-                        reply.font(.system(size: 15)).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
-                            .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+                        MarkdownReply(source: turn.answer).equatable()
                     }
                     feedback
                     if turn.phase != .waiting && turn.phase != .streaming {
@@ -194,19 +193,6 @@ private struct ExchangeRow: View {
                 }
             }
         }
-    }
-
-    private var reply: Text {
-        if turn.phase == .answered, !turn.answer.contains("```"),
-           var value = try? AttributedString(markdown: turn.answer,
-                    options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)) {
-            // Replies are local text. Never open links or fetch remote media.
-            if !value.runs.contains(where: { $0.link != nil || $0.imageURL != nil }) {
-                value.link = nil
-                return Text(value)
-            }
-        }
-        return Text(verbatim: turn.answer)
     }
 
     @ViewBuilder private var feedback: some View {

@@ -1,0 +1,83 @@
+1
+00:00:00,200 --> 00:00:01,033
+I wanted to ask
+
+2
+00:00:01,033 --> 00:00:02,133
+AI a question about
+
+3
+00:00:02,133 --> 00:00:03,166
+a screenshot and keep
+
+4
+00:00:03,166 --> 00:00:04,100
+it on my Mac.
+
+5
+00:00:04,133 --> 00:00:04,733
+So I built a little
+
+6
+00:00:04,733 --> 00:00:05,833
+app that runs Meta’s
+
+7
+00:00:05,833 --> 00:00:06,700
+Muse Glimmer right
+
+8
+00:00:06,700 --> 00:00:07,733
+on my laptop.
+
+9
+00:00:07,766 --> 00:00:08,566
+Here’s a sample chart
+
+10
+00:00:08,566 --> 00:00:09,600
+of coffee sales.
+
+11
+00:00:09,600 --> 00:00:10,200
+I’ll ask which
+
+12
+00:00:10,200 --> 00:00:11,366
+day was busiest.
+
+13
+00:00:11,400 --> 00:00:12,366
+Now watch what happens
+
+14
+00:00:12,366 --> 00:00:13,266
+when I ask how many
+
+15
+00:00:13,266 --> 00:00:14,200
+more cups we sold
+
+16
+00:00:14,200 --> 00:00:15,600
+that day than on Monday.
+
+17
+00:00:15,600 --> 00:00:16,900
+It remembers the chart.
+
+18
+00:00:17,066 --> 00:00:17,866
+I put the code and
+
+19
+00:00:17,866 --> 00:00:18,900
+setup instructions on
+
+20
+00:00:18,900 --> 00:00:19,666
+GitHub if you want
+
+21
+00:00:19,666 --> 00:00:20,500
+to try it.

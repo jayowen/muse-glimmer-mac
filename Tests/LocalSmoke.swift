@@ -83,6 +83,7 @@ struct LocalSmoke {
             try await wait { !chat.busy }
             guard case .failed(let problem) = chat.current.exchanges.last?.phase, problem.contains("too large") else { throw GlimmerError("Missing input limit") }
             print(problem)
+            try await checkWeb(chat, endpoint: endpoint)
         } catch {
             failed = true
             print("FAIL:",error.localizedDescription)

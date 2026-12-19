@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 app="$PWD/App/Muse Glimmer.app"
 mkdir -p build/cache "$app/Contents/MacOS" "$app/Contents/Resources"
 swiftc -swift-version 5 -target "$(uname -m)-apple-macos15" -module-cache-path "$PWD/build/cache" \
-    -O -whole-module-optimization Sources/*.swift -o build/MuseGlimmer
+    -I"$(xcrun --show-sdk-path)/usr/include/libxml2" -O -whole-module-optimization Sources/*.swift -o build/MuseGlimmer
 swift -module-cache-path "$PWD/build/cache" Tools/MakeIcon.swift build/AppIcon.iconset "$app/Contents/Resources/AppIcon.icns"
 cp Resources/Info.plist "$app/Contents/Info.plist"
 # Record where the trusted sibling was built, independent of where the app is moved.

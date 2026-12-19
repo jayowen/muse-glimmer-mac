@@ -21,15 +21,18 @@ struct GlimmerApp: App {
         .restorationBehavior(.disabled)
         .commands {
             CommandGroup(replacing: .appSettings) {
-                Button("Settings…") { chat.settings = true }.keyboardShortcut(",")
+                Button("Settings…") { chat.settings = true }.keyboardShortcut(",").disabled(chat.webOpen)
             }
             CommandGroup(replacing: .newItem) {
                 Button("New Chat") { chat.newChat() }
                     .keyboardShortcut("n")
-                    .disabled(chat.busy || chat.preparing || chat.settings)
+                    .disabled(chat.busy || chat.preparing || chat.settings || chat.webOpen)
                 Button("Attach Image…") { chat.chooseImage() }
                     .keyboardShortcut("i", modifiers: [.command, .shift])
-                    .disabled(chat.preparing || chat.settings)
+                    .disabled(chat.preparing || chat.settings || chat.webOpen)
+                Button("Web and Saved Pages…") { chat.webOpen = true }
+                    .keyboardShortcut("b", modifiers: [.command, .shift])
+                    .disabled(chat.busy || chat.preparing || chat.settings || chat.webOpen)
                 Button("Stop Response") { chat.stop() }
                     .keyboardShortcut(".")
                     .disabled(!chat.busy)
@@ -114,6 +117,9 @@ struct Workspace: View {
         }
         .ignoresSafeArea(.container, edges: .top)
         .tint(.glimmerInk)
+        .sheet(isPresented: $chat.webOpen, onDismiss: { chat.browser.cancel() }) {
+            WebPanel(chat: chat, server: server, browser: chat.browser)
+        }
         .sheet(isPresented: $chat.settings) {
             ModelSettings(chat: chat, server: server, paths: server.paths)
         }

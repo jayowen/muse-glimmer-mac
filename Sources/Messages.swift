@@ -42,6 +42,11 @@ struct Composer: View {
                         }.foregroundStyle(.secondary).padding(.leading, 3)
                     }
                     .buttonStyle(.plain).disabled(chat.preparing).help("Attach image (⇧⌘I)")
+                    Button { chat.webOpen = true } label: {
+                        Label("Web", systemImage: "globe").font(.system(size: 12, weight: .medium))
+                    }
+                    .buttonStyle(.plain).foregroundStyle(Color.glimmerInk)
+                    .disabled(chat.busy || chat.preparing).help("Search, browse or read saved pages (⇧⌘B)")
                     Spacer()
                     if chat.busy {
                         Text("Esc to stop").font(.caption).foregroundStyle(.secondary)
@@ -98,7 +103,11 @@ struct Transcript: View {
                         ExchangeRow(turn: item, isLast: chat.current.exchanges.last?.id == item.id,
                                     retryEnabled: !chat.busy && server.state == .ready,
                                     editEnabled: !chat.busy && chat.draft.isEmpty && chat.current.attachment == nil && !chat.preparing,
-                                    preview: { chat.preview = $0 }, retry: chat.retry, edit: chat.reuseLast)
+                                    preview: { chat.preview = $0 }, retry: chat.retry, edit: chat.reuseLast,
+                                    open: { url in
+                                        chat.browser.review { try .visit(url.absoluteString) }
+                                        chat.webOpen = true
+                                    })
                     }
                     Color.clear.frame(height: 1).id("end")
                 }
@@ -145,6 +154,7 @@ private struct ExchangeRow: View {
     let isLast, retryEnabled, editEnabled: Bool
     let preview: (Attachment) -> Void
     let retry, edit: () -> Void
+    let open: (URL) -> Void
     @State private var copied = false
 
     var body: some View {
@@ -174,6 +184,18 @@ private struct ExchangeRow: View {
                         MarkdownReply(source: turn.answer).equatable()
                     }
                     feedback
+                    if !turn.sources.isEmpty {
+                        Text("Sources").font(.caption.bold()).foregroundStyle(.secondary)
+                        ForEach(Array(turn.sources.enumerated()), id: \.element.id) { i, source in
+                            let label = "[\(i + 1)] \(source.title)"
+                            if let url = source.url {
+                                Button { open(url) } label: { Text(verbatim: label).lineLimit(1) }
+                                    .buttonStyle(.link).help(url.absoluteString).disabled(!retryEnabled)
+                            } else {
+                                Text(verbatim: label + " · Offline").foregroundStyle(.secondary)
+                            }
+                        }
+                    }
                     if turn.phase != .waiting && turn.phase != .streaming {
                         HStack(spacing: 16) {
                             if !turn.answer.isEmpty {

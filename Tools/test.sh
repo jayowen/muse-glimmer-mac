@@ -6,5 +6,5 @@ swiftc -swift-version 5 -target "$(uname -m)-apple-macos15" -module-cache-path "
     Sources/MarkdownReply.swift Tests/MarkdownTests.swift -o build/qa/MarkdownTests
 build/qa/MarkdownTests
 swiftc -swift-version 5 -target "$(uname -m)-apple-macos15" -module-cache-path "$PWD/build/cache" \
-    Sources/{Chat,Inference,LocalServer}.swift Tests/LocalSmoke.swift -o build/qa/LocalSmoke
+    -I"$(xcrun --show-sdk-path)/usr/include/libxml2" Sources/{Chat,Inference,LocalServer,WebPage,WebBrowser,WebRequest}.swift Tests/LocalSmoke.swift Tests/WebTests.swift -o build/qa/LocalSmoke
 build/qa/LocalSmoke

@@ -52,6 +52,22 @@ Next time, double-click **Muse Glimmer.app** in Finder. No Terminal window is ne
 
 Chats live in memory until you quit. The server listens only on `127.0.0.1` and uses a fresh port and access key each time. The app leaves existing servers alone.
 
+## Web and offline reading
+
+Click **Web** beside **Attach image** or press **⇧⌘B**. Normal chat and image questions still run locally. The app never searches the web on its own.
+
+- **Without internet**, choose **Open file** for a text, Markdown or HTML file, or **Saved** to search your local library. **Offline only** blocks live requests until you switch it off or quit. It does not change your Mac’s network settings.
+- **To search**, type keywords and click **Search Bing**. Review the query and click **Allow once**. Choose a result to read the page, or click **Ask Muse** to answer from the first six snippets. Source links appear under the reply. Opening one requires a new approval.
+- **To browse**, enter a public HTTPS address and click **Open URL**. Use **Links** or **Forms**. You can also type “Open the pricing link” or “Fill Name with Alex” in the lower box and click **Use controls**. Muse picks one of the first 50 controls. Check its choice. Filling a field only edits a local draft.
+- **To ask about a page**, enter your question in the lower box and click **Ask Muse**. Leave it blank for a summary. Muse uses selected passages from long pages. Check important answers against the original text.
+- **To keep a page**, click **Save offline**. The title, host, time and readable text stay in a plain text file at `~/Library/Application Support/com.jayowen.MuseGlimmerMac/Pages.json` until you remove the copy in **Saved**. This can include personal details visible on the page. The library holds 100 copies and does not keep live controls. Search within the library works offline.
+
+### Before anything is sent
+
+Every live search, page visit, form and redirect requires a separate click. Check the destination and exact data, including hidden form values. **Submit once** sends that form. **Cancel** discards the pending request. Stopping an already approved request cannot undo it. Bing sees approved search terms. A site you contact sees your IP address and the approved request. Your chat, attached images and model access key are never automatically added.
+
+The built-in browser reads text and links, with simple same-site GET and POST forms. It does not connect to signed-in browser tabs, run page scripts, load remote media or keep cookies. Sites that require JavaScript, sign-in, uploads, passwords or complex controls may not work. Avoid sensitive transactions. Pages must be under 2 MB. The reader keeps up to 100,000 characters of text. Bing’s public results feed can change or be unavailable.
+
 ## Results and limits
 
 The tested build answered a math question and its follow-up, described a landscape, and answered a question about the sky. Stopping a reply and sending another also worked.
@@ -63,3 +79,5 @@ The tested build answered a math question and its follow-up, described a landsca
 ## Test the local setup
 
 With the two source folders side by side and the model files in the default folder, run `bash Tools/test.sh`. It runs its own server and checks the private listener, text, image follow-ups, cancellation, and shutdown. It uses the sample JPEG in the llama.cpp checkout. It ignores paths saved in the app.
+
+The suite also tests browser commands with the local model, saved text after reopening, offline blocking, stale approvals, form encoding and redirects. It uses simulated sites and makes no live submissions. For a live check, search for “Swift programming language”, review the address, open Swift.org, save the text, turn on **Offline only**, and ask about the saved copy.
